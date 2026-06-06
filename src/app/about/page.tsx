@@ -1,6 +1,8 @@
 import { Target, Eye, Heart, Scale } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { pageKeywords } from "@/config/seo";
 import { createMetadata } from "@/lib/seo";
+import { PageSeo } from "@/components/seo/PageSeo";
 import { PageHero } from "@/components/shared/PageHero";
 import { Container } from "@/components/shared/Container";
 import { SectionHeader } from "@/components/shared/SectionHeader";
@@ -13,6 +15,7 @@ export const metadata = createMetadata({
   title: "About Us",
   description: `Learn about ${siteConfig.brandName} — our mission, values, and professional approach to global travel, visa, and business consultancy.`,
   path: "/about",
+  keywords: [...pageKeywords.about],
 });
 
 const values = [
@@ -25,6 +28,11 @@ const values = [
 export default function AboutPage() {
   return (
     <>
+      <PageSeo
+        path="/about"
+        title={`About ${siteConfig.brandName}`}
+        description={`Learn about ${siteConfig.brandName} — mission, values, and professional global consultancy.`}
+      />
       <PageHero
         badge="About Us"
         title={`About ${siteConfig.brandName}`}
@@ -37,7 +45,8 @@ export default function AboutPage() {
             <Reveal>
               <h2 className="text-2xl font-bold text-navy">Introduction</h2>
               <p className="mt-4 leading-relaxed text-muted-foreground">
-                {siteConfig.legalName} is a private consultancy based in Burewala, Pakistan,
+                {siteConfig.legalName} is a private consultancy serving clients across Pakistan
+                and internationally, with its registered office in Burewala, Pakistan,
                 providing professional support for travel facilitation, visa documentation, Umrah
                 arrangements, education consultancy, ticketing, import/export documentation, and
                 global business services.

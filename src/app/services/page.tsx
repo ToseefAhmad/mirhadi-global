@@ -1,6 +1,8 @@
 import { getPrioritizedServices } from "@/config/services";
 import { sectionCopy } from "@/config/sections";
+import { pageKeywords } from "@/config/seo";
 import { createMetadata } from "@/lib/seo";
+import { PageSeo } from "@/components/seo/PageSeo";
 import { PageHero } from "@/components/shared/PageHero";
 import { Container } from "@/components/shared/Container";
 import { ServiceCard } from "@/components/cards/ServiceCard";
@@ -12,11 +14,17 @@ export const metadata = createMetadata({
   title: "Services",
   description: sectionCopy.services.description,
   path: "/services",
+  keywords: [...pageKeywords.services],
 });
 
 export default function ServicesPage() {
   return (
     <>
+      <PageSeo
+        path="/services"
+        title="Professional Global Services"
+        description={sectionCopy.services.description}
+      />
       <PageHero
         badge="Services"
         title="Professional Global Services"

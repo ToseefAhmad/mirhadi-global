@@ -1,7 +1,9 @@
 import { getSortedOffers, getUmrahOffers } from "@/config/offers";
 import { sectionCopy } from "@/config/sections";
 import { siteConfig } from "@/config/site";
+import { pageKeywords } from "@/config/seo";
 import { createMetadata } from "@/lib/seo";
+import { PageSeo } from "@/components/seo/PageSeo";
 import { PageHero } from "@/components/shared/PageHero";
 import { Container } from "@/components/shared/Container";
 import { SectionHeader } from "@/components/shared/SectionHeader";
@@ -16,6 +18,7 @@ export const metadata = createMetadata({
   title: "Offers & Packages",
   description: `View current Umrah packages and consultancy offers from ${siteConfig.brandName}. Transparent facilitation — inquire for custom quotes.`,
   path: "/offers",
+  keywords: [...pageKeywords.offers],
 });
 
 export default function OffersPage() {
@@ -25,6 +28,7 @@ export default function OffersPage() {
 
   return (
     <>
+      <PageSeo path="/offers" title={copy.title} description={copy.description} />
       <PageHero badge={copy.badge} title={copy.title} description={copy.description} />
 
       <section className="relative overflow-hidden section-padding bg-ice">

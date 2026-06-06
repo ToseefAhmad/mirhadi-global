@@ -1,5 +1,7 @@
 import { legalContent } from "@/config/legal";
+import { pageKeywords } from "@/config/seo";
 import { createMetadata } from "@/lib/seo";
+import { PageSeo } from "@/components/seo/PageSeo";
 import { PageHero } from "@/components/shared/PageHero";
 import { Container } from "@/components/shared/Container";
 import { Reveal } from "@/components/motion/Reveal";
@@ -9,11 +11,17 @@ export const metadata = createMetadata({
   title: "Disclaimer",
   description: legalContent.disclaimer.intro,
   path: "/disclaimer",
+  keywords: [...pageKeywords.disclaimer],
 });
 
 export default function DisclaimerPage() {
   return (
     <>
+      <PageSeo
+        path="/disclaimer"
+        title={legalContent.disclaimer.title}
+        description={legalContent.disclaimer.intro}
+      />
       <PageHero
         badge="Legal"
         title={legalContent.disclaimer.title}
