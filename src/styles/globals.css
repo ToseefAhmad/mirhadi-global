@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #061e42;
+  --deep-navy: #031225;
+  --royal-navy: #082f63;
+  --teal: #00a6a6;
+  --aqua: #28d4d4;
+  --ice: #f4fafb;
+  --white: #ffffff;
+  --gold: #c9a646;
+  --sand: #e9dfc9;
+  --charcoal: #0b172a;
+  --muted: #64748b;
+  --border: #dde7ee;
+
+  --background: var(--ice);
+  --foreground: var(--charcoal);
+  --card: var(--white);
+  --card-foreground: var(--charcoal);
+  --primary: var(--navy);
+  --primary-foreground: var(--white);
+  --secondary: var(--teal);
+  --secondary-foreground: var(--white);
+  --accent: var(--aqua);
+  --accent-foreground: var(--deep-navy);
+  --muted-foreground: var(--muted);
+  --border-color: var(--border);
+  --ring: var(--teal);
+  --radius: 0.75rem;
+
+  --gradient-navy-teal: linear-gradient(135deg, #031225 0%, #061e42 50%, #00a6a6 100%);
+  --gradient-deep-ocean: linear-gradient(180deg, #031225 0%, #061e42 60%, #082f63 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+  --gradient-gold-line: linear-gradient(90deg, transparent, #c9a646, transparent);
+  --gradient-teal-glow: radial-gradient(ellipse at center, rgba(0, 166, 166, 0.25) 0%, transparent 70%);
+  --gradient-hero: linear-gradient(160deg, #031225 0%, #061e42 40%, #082f63 75%, #031225 100%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border-color);
+  --color-ring: var(--ring);
+  --color-navy: var(--navy);
+  --color-deep-navy: var(--deep-navy);
+  --color-royal-navy: var(--royal-navy);
+  --color-teal: var(--teal);
+  --color-aqua: var(--aqua);
+  --color-ice: var(--ice);
+  --color-gold: var(--gold);
+  --color-sand: var(--sand);
+  --color-charcoal: var(--charcoal);
+
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
+  --font-accent: var(--font-accent);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+
+  .font-accent {
+    font-family: var(--font-accent), serif;
+  }
+}
+
+@layer utilities {
+  .text-gradient-teal {
+    @apply bg-gradient-to-r from-teal to-aqua bg-clip-text text-transparent;
+  }
+
+  .bg-hero-luxury {
+    background: var(--gradient-hero);
+  }
+
+  .bg-navy-teal {
+    background: var(--gradient-navy-teal);
+  }
+
+  .bg-deep-ocean {
+    background: var(--gradient-deep-ocean);
+  }
+
+  .bg-glass {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(12px);
+  }
+
+  .bg-teal-glow {
+    background: var(--gradient-teal-glow);
+  }
+
+  .gold-line::after {
+    content: "";
+    display: block;
+    height: 1px;
+    background: var(--gradient-gold-line);
+    margin-top: 1rem;
+  }
+
+  .glass-panel {
+    @apply rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md;
+  }
+
+  .glass-card {
+    @apply relative overflow-hidden rounded-2xl border border-white/60 bg-white/70 shadow-lg shadow-navy/5 backdrop-blur-xl;
+  }
+
+  .glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.5) 0%,
+      rgba(255, 255, 255, 0) 50%,
+      rgba(0, 166, 166, 0.06) 100%
+    );
+    pointer-events: none;
+  }
+
+  .glass-card-dark {
+    @apply relative overflow-hidden rounded-2xl border border-white/15 bg-white/[0.07] shadow-xl backdrop-blur-xl;
+  }
+
+  .glass-card-dark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      transparent 40%,
+      rgba(0, 166, 166, 0.08) 100%
+    );
+    pointer-events: none;
+  }
+
+  .card-shine {
+    @apply absolute -inset-full rotate-12 bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100;
+  }
+
+  .section-padding {
+    @apply py-14 sm:py-16 md:py-20 lg:py-24;
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 4s ease-in-out infinite;
+  }
+
+  .animate-float-slow {
+    animation: float-slow 6s ease-in-out infinite;
+  }
+
+  .animate-marquee {
+    animation: marquee 40s linear infinite;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
